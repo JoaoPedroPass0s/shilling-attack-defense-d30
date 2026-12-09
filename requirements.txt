@@ -1,0 +1,11 @@
+# 推荐系统托攻击与假用户检测基准（Baseline）运行依赖
+# 仅需 CPU，全离线可跑（MovieLens-100K 已随包缓存 code/data/ml100k.npz，缺失时才尝试下载，
+# 下载失败自动降级为同结构合成评分矩阵），无需 GPU、无需 API Key。
+numpy==1.26.4  # 与准备和验证环境一致
+scikit-learn==1.6.1  # 与已准备的 sklearn 参数序列化版本一致
+matplotlib>=3.6      # 仅 test.py --figures 生成题目示意图（攻击图/防御图）时用到
+joblib==1.4.2  # 与基线参数打包版本一致
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.5.1+cpu
+
+scipy==1.15.1  # 固定 sklearn 参数的运行依赖
